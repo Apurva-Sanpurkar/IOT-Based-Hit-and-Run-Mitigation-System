@@ -10,20 +10,20 @@
 #include <addons/RTDBHelper.h> 
 
 const String DEVICE_ID = "MH12-AB-1234"; 
-const String OWNER_PHONE = "+919960182405"; 
+const String OWNER_PHONE = "+91**********"; 
 
-const char* WIFI_SSID = "Apuroziee";      
-const char* WIFI_PASSWORD = "233366666"; 
+const char* WIFI_SSID = "***********";      
+const char* WIFI_PASSWORD = "************"; 
 
 const float THRESHOLD_FORCE = 2.00; 
 const float THRESHOLD_DIST = 15.0;  
 
-const float DEMO_LAT = 18.619401;
-const float DEMO_LNG = 73.863169;
+const float DEMO_LAT = ;
+const float DEMO_LNG = ;
 
-#define API_KEY "AIzaSyA4iFTl_bnvkbPvvCGYogyJoZOI3vMaq5Y"
-#define DATABASE_URL "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/"
-String N8N_WEBHOOK = "https://apurva2010.app.n8n.cloud/webhook/crash-trigger"; 
+#define API_KEY "*************************"
+#define DATABASE_URL "***********************"
+String N8N_WEBHOOK = "******************"; 
 
 #define TRIG_PIN 33
 #define ECHO_PIN 35 
