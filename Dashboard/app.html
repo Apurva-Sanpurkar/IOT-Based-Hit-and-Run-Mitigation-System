@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOIDS | Intelligent Response</title>
+    
+    <!-- 1. LIBRARIES (Fixed Cross-Origin) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* BASE STYLES */
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; overflow: hidden; }
+        
+        /* THEMES */
+        body[data-theme='driver'] { background-color: #f8fafc; color: #1e293b; }
+        body[data-theme='police'] { background-color: #0f172a; color: #f8fafc; }
+        body[data-theme='hospital'] { background-color: #ffffff; color: #334155; }
+        body[data-theme='rto'] { background-color: #000000; color: #10b981; font-family: 'JetBrains Mono', monospace; }
+
+        /* ANIMATIONS */
+        .pulse-red { animation: pulseRed 1.5s infinite; }
+        @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        
+        .flash-row { animation: flash 1s ease-out; }
+        @keyframes flash { 0% { background-color: rgba(59, 130, 246, 0.1); } 100% { background-color: transparent; } }
+
+        /* MAP & UI */
+        .map-container { height: 100%; width: 100%; border-radius: 1rem; z-index: 0; }
+        .glass { backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+        body[data-theme='police'] ::-webkit-scrollbar-thumb { background: #334155; }
+        body[data-theme='rto'] ::-webkit-scrollbar-thumb { background: #064e3b; }
+    </style>
+</head>
+<body data-theme="driver" class="h-screen flex flex-col">
+
+    <!-- 2. GLOBAL NAVIGATION -->
+    <nav class="px-6 py-3 flex justify-between items-center z-50 shadow-sm glass transition-colors duration-300" id="main-nav">
+        <div class="flex items-center gap-4">
+            <div id="status-dot" class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_#10b981] transition-all"></div>
+            <div>
+                <h1 class="text-xl font-black tracking-tight leading-none" id="nav-title">FOIDS <span class="text-blue-600">DRIVER</span></h1>
+                <div class="text-[10px] opacity-60 font-bold tracking-widest mt-0.5">LIVE SYSTEM</div>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <!-- Role Switcher -->
+            <div class="bg-black/5 p-1 rounded-lg flex gap-1" id="role-pill-container">
+                <button onclick="setRole('driver')" class="role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all" data-target="driver">User</button>
+                <button onclick="setRole('police')" class="role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all" data-target="police">Police</button>
+                <button onclick="setRole('hospital')" class="role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all" data-target="hospital">Hospital</button>
+                <button onclick="setRole('rto')" class="role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all" data-target="rto">RTO</button>
+            </div>
+            
+            <!-- Emergency Reset -->
+            <button onclick="forceReset()" class="p-2 rounded-lg hover:bg-red-500 hover:text-white transition-all text-slate-400 border border-transparent hover:border-red-600" title="Force Reset">
+                <i class="fas fa-power-off"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 3. MAIN CONTENT AREA -->
+    <main class="flex-1 relative overflow-hidden">
+
+        <!-- ==================== DASHBOARD 1: DRIVER (User) ==================== -->
+        <div id="view-driver" class="view-panel absolute inset-0 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-y-auto">
+            <!-- Left: Car Status -->
+            <div class="lg:col-span-4 space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Speedometer</div>
+                        <i class="fas fa-wifi text-emerald-500"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-6xl font-black text-slate-800" id="d-speed">0</div>
+                        <div class="text-xs font-bold text-slate-400 mt-1">KM/H</div>
+                    </div>
+                    <div id="d-status-badge" class="mt-6 bg-emerald-50 text-emerald-600 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-xs">
+                        <i class="fas fa-shield-alt"></i> SYSTEM SECURE
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase mb-3">Digital Wallet</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:bg-blue-50 transition-colors cursor-pointer">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fas fa-file-alt text-sm"></i></div>
+                            <div><div class="text-[10px] font-bold text-slate-400">INSURANCE</div><div class="font-bold text-xs text-slate-700" id="d-ins-pol">--</div></div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:bg-purple-50 transition-colors cursor-pointer">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fas fa-id-card text-sm"></i></div>
+                            <div><div class="text-[10px] font-bold text-slate-400">LICENSE</div><div class="font-bold text-xs text-slate-700">MH12-DL-2025</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: History -->
+            <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-lg border border-slate-100 flex flex-col">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase">Recent Alerts</h3>
+                </div>
+                <div id="d-history-list" class="flex-1 overflow-y-auto space-y-2 pr-2">
+                    <!-- Logs go here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DASHBOARD 2: POLICE (Dispatch) ==================== -->
+        <div id="view-police" class="view-panel hidden absolute inset-0 flex">
+            <!-- Sidebar -->
+            <div class="w-80 bg-slate-900 border-r border-slate-800 flex flex-col z-20 shadow-2xl">
+                <div class="p-5 border-b border-slate-800 bg-slate-900">
+                    <div id="p-alert-box" class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-center transition-all">
+                        <div class="text-slate-500 text-xs font-bold">NO ACTIVE INCIDENTS</div>
+                    </div>
+                </div>
+                <div class="p-5 space-y-5 flex-1 overflow-y-auto">
+                    <div class="space-y-1">
+                        <label class="text-[10px] text-slate-500 font-bold uppercase">Subject</label>
+                        <div class="text-xl font-mono text-white">MH12-AB-1234</div>
+                        <div class="text-xs text-slate-400">Honda CR-V (Black)</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-800 p-2 rounded border border-slate-700"><label class="text-[10px] text-slate-500 block">DRIVER</label><div class="text-xs font-bold" id="p-driver">--</div></div>
+                        <div class="bg-slate-800 p-2 rounded border border-slate-700"><label class="text-[10px] text-slate-500 block">PRIORITY</label><div class="text-xs font-bold text-blue-400">HIGH</div></div>
+                    </div>
+                    <a id="p-nav-btn" href="#" target="_blank" class="flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg font-bold text-xs transition-all mt-4">
+                        <i class="fas fa-location-arrow"></i> NAVIGATE TO SCENE
+                    </a>
+                </div>
+            </div>
+            <!-- Map -->
+            <div class="flex-1 relative bg-black">
+                <div id="police-map" class="map-container"></div>
+                <div class="absolute top-4 right-4 bg-slate-900/90 text-white p-3 rounded-lg shadow-xl border border-slate-700 z-[400] text-xs font-mono">
+                    LAT: <span id="p-lat" class="text-blue-400">--</span><br>LNG: <span id="p-lng" class="text-blue-400">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DASHBOARD 3: HOSPITAL (Triage) ==================== -->
+        <div id="view-hospital" class="view-panel hidden absolute inset-0 p-10 overflow-y-auto bg-white">
+            <div class="max-w-6xl mx-auto">
+                <header class="flex justify-between items-center mb-8 border-b border-slate-100 pb-6">
+                    <div><h1 class="text-3xl font-bold text-slate-800">Trauma Center</h1></div>
+                    <div id="h-status-badge" class="bg-emerald-50 text-emerald-700 px-6 py-2 rounded-full font-bold text-xs border border-emerald-100">STANDING BY</div>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Map for Hospital (NEW) -->
+                    <div class="md:col-span-1 h-64 bg-slate-100 rounded-2xl overflow-hidden shadow-inner relative">
+                        <div id="hospital-map" class="map-container"></div>
+                        <div class="absolute bottom-2 left-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold text-slate-500 z-[400]">INCOMING LOCATION</div>
+                    </div>
+
+                    <!-- Vital -->
+                    <div class="md:col-span-1 bg-white p-8 rounded-2xl shadow-lg border border-slate-100 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-rose-500"></div>
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-4">Blood Group</div>
+                        <div class="text-7xl font-black text-rose-500 mb-2" id="h-blood">--</div>
+                        <div class="text-xs text-slate-500">Universal Recipient</div>
+                    </div>
+
+                    <!-- Patient -->
+                    <div class="md:col-span-1 bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                        <div class="space-y-6">
+                            <div><label class="text-xs text-slate-400 block mb-1 font-bold">NAME</label><div class="text-2xl font-bold text-slate-800" id="h-name">--</div></div>
+                            <div><label class="text-xs text-slate-400 block mb-1 font-bold">ALLERGIES</label><div class="text-lg font-bold text-amber-700 bg-amber-50 border border-amber-100 p-2 rounded-lg"><i class="fas fa-exclamation-triangle mr-2"></i> <span id="h-allergy">--</span></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Admin -->
+                    <div class="md:col-span-3 bg-slate-50 p-6 rounded-2xl border border-slate-200 flex justify-between items-center">
+                        <div><div class="text-xs text-slate-400 font-bold uppercase">Insurance</div><div class="text-lg font-bold text-slate-800" id="h-ins-prov">--</div></div>
+                        <div class="text-right"><div class="text-xs text-slate-400 font-bold uppercase">Policy #</div><div class="text-lg font-mono text-slate-600" id="h-ins-pol">--</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DASHBOARD 4: RTO (Forensics) ==================== -->
+        <div id="view-rto" class="view-panel hidden absolute inset-0 bg-black text-emerald-500 flex font-mono text-xs">
+            <div class="flex-1 flex flex-col border-r border-emerald-900/30 p-4">
+                <header class="flex justify-between items-center mb-4 pb-2 border-b border-emerald-900/30">
+                    <h1 class="font-bold text-sm tracking-wider">BLACK_BOX_LOGS</h1>
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> REC</div>
+                </header>
+                <!-- Graph -->
+                <div class="h-48 border border-emerald-900/50 bg-emerald-900/5 rounded mb-4 p-2"><canvas id="rtoChart"></canvas></div>
+                <!-- Table -->
+                <div class="flex-1 overflow-auto border border-emerald-900/50 rounded">
+                    <table class="w-full text-left"><thead class="bg-emerald-900/20 sticky top-0"><tr><th class="p-2">TIME/ID</th><th class="p-2">TYPE</th><th class="p-2">G</th><th class="p-2">GPS</th><th class="p-2">STATUS</th></tr></thead><tbody id="rto-table" class="divide-y divide-emerald-900/30"></tbody></table>
+                </div>
+            </div>
+            <!-- Sidebar -->
+            <div class="w-64 bg-black p-4 flex flex-col gap-4">
+                <div class="text-emerald-700 font-bold border-b border-emerald-900/50 pb-1">TELEMETRY</div>
+                <div class="bg-emerald-900/10 p-2 rounded border border-emerald-900/30"><span class="block text-emerald-700 text-[10px]">SPEED</span><span id="log-speed" class="text-lg">0</span></div>
+                <div class="bg-emerald-900/10 p-2 rounded border border-emerald-900/30"><span class="block text-emerald-700 text-[10px]">LAT/LNG</span><span id="log-gps" class="block truncate">--</span></div>
+                <div class="bg-emerald-900/10 p-2 rounded border border-emerald-900/30"><span class="block text-emerald-700 text-[10px]">PEAK G</span><span id="log-g" class="text-xl font-bold text-white">0.00</span></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 5. JAVASCRIPT LOGIC -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        window.onload = function() {
+            // --- CONFIG ---
+            const firebaseConfig = {
+                apiKey: "AIzaSyA4iFTl_bnvkbPvvCGYogyJoZOI3vMaq5Y",
+                databaseURL: "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app"
+            };
+            const DEVICE_ID = "MH12-AB-1234";
+            
+            let db, policeMap, hospMap, policeMarker, hospMarker, rtoChart, crashTimer = null;
+
+            // --- INIT ---
+            try {
+                if(typeof firebase !== 'undefined') {
+                    firebase.initializeApp(firebaseConfig);
+                    db = firebase.database();
+                    // Auto-Reset
+                    db.ref('live/' + DEVICE_ID).update({ status: 'NORMAL', speed: 0 });
+                }
+                
+                // INIT MAPS (Police & Hospital)
+                if(typeof L !== 'undefined') {
+                    // Police Map
+                    policeMap = L.map('police-map').setView([18.6298, 73.7997], 14);
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(policeMap);
+                    policeMarker = L.marker([18.6298, 73.7997]).addTo(policeMap);
+                    
+                    // Hospital Map
+                    hospMap = L.map('hospital-map', {zoomControl: false}).setView([18.6298, 73.7997], 13);
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(hospMap);
+                    hospMarker = L.marker([18.6298, 73.7997]).addTo(hospMap);
+                }
+                
+                if(typeof Chart !== 'undefined') {
+                    const ctx = document.getElementById('rtoChart').getContext('2d');
+                    rtoChart = new Chart(ctx, {
+                        type: 'line',
+                        data: { labels: [], datasets: [{ data: [], borderColor: '#10b981', borderWidth: 1, pointRadius: 0, fill: true, backgroundColor: 'rgba(16, 185, 129, 0.1)' }] },
+                        options: { responsive: true, maintainAspectRatio: false, scales: { x: { display: false }, y: { grid: { color: '#064e3b' }, ticks: { color: '#34d399' } } }, plugins: { legend: { display: false } } }
+                    });
+                }
+            } catch (e) { console.error(e); }
+
+            // --- DATA HANDLER ---
+            if(db) {
+                // Load Profile
+                db.ref('users/driver').once('value', (s) => {
+                    const u = s.val() || {};
+                    ['h-name', 'p-driver'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = u.name || '--'; });
+                    if(document.getElementById('h-blood')) document.getElementById('h-blood').innerText = u.blood_type || '--';
+                    if(document.getElementById('h-allergy')) document.getElementById('h-allergy').innerText = u.allergies || 'None';
+                    if(document.getElementById('h-contact')) document.getElementById('h-contact').innerText = u.contacts?.primary || '--';
+                    if(u.insurance) {
+                        if(document.getElementById('h-ins-prov')) document.getElementById('h-ins-prov').innerText = u.insurance.provider || '--';
+                        if(document.getElementById('h-ins-pol')) document.getElementById('h-ins-pol').innerText = u.insurance.policy_number || '--';
+                        if(document.getElementById('d-ins-pol')) document.getElementById('d-ins-pol').innerText = u.insurance.policy_number || '--';
+                    }
+                });
+
+                // Live Status
+                db.ref('live/' + DEVICE_ID).on('value', (snap) => {
+                    const d = snap.val();
+                    if(!d) return;
+                    
+                    // Updates
+                    const spd = Math.round(d.speed || 0);
+                    document.getElementById('d-speed').innerText = spd;
+                    document.getElementById('log-speed').innerText = spd + " km/h";
+                    document.getElementById('log-gps').innerText = `${d.lat?.toFixed(4)}, ${d.lng?.toFixed(4)}`;
+
+                    // Map Update Logic
+                    if(d.lat && Math.abs(d.lat) > 0.1) {
+                        const pos = [d.lat, d.lng];
+                        
+                        // Police Map
+                        if(policeMap) {
+                            policeMarker.setLatLng(pos);
+                            policeMap.panTo(pos);
+                        }
+                        // Hospital Map
+                        if(hospMap) {
+                            hospMarker.setLatLng(pos);
+                            hospMap.panTo(pos);
+                        }
+                        
+                        if(document.getElementById('p-lat')) document.getElementById('p-lat').innerText = d.lat.toFixed(5);
+                        if(document.getElementById('p-lng')) document.getElementById('p-lng').innerText = d.lng.toFixed(5);
+                        if(document.getElementById('p-nav-btn')) document.getElementById('p-nav-btn').href = `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`;
+                    }
+
+                    handleStatus(d.status || "NORMAL");
+                });
+
+                // Logs - Listener for updates
+                db.ref('accidents').limitToLast(10).on('child_added', (snap) => {
+                    const c = snap.val();
+                    const g = parseFloat(c.force || 0).toFixed(2);
+                    const id = snap.key;
+                    let time = c.time;
+                    if(!time || time === "Unknown") time = `ID: ${id.substr(-4)}`;
+                    
+                    // Driver Log
+                    const dItem = `<div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 flash-row"><div><div class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">${time}</div><div class="font-bold text-slate-700 text-xs">${c.type}</div></div><span class="bg-white px-2 py-1 rounded border text-xs font-bold ${g > 2 ? 'text-red-500' : 'text-amber-500'}">${g}G</span></div>`;
+                    document.getElementById('d-history-list').insertAdjacentHTML('afterbegin', dItem);
+
+                    // RTO Log
+                    const rtoRow = `<tr class="flash-row"><td class="p-2 border-b border-emerald-900/30 text-emerald-500">${time}</td><td class="p-2 border-b border-emerald-900/30 text-white">${c.type}</td><td class="p-2 border-b border-emerald-900/30">${g}</td><td class="p-2 border-b border-emerald-900/30">${c.lat}, ${c.lng}</td><td class="p-2 border-b border-emerald-900/30">${c.status}</td></tr>`;
+                    document.getElementById('rto-table').insertAdjacentHTML('afterbegin', rtoRow);
+                    
+                    if(rtoChart) {
+                        if(rtoChart.data.labels.length > 15) { rtoChart.data.labels.shift(); rtoChart.data.datasets[0].data.shift(); }
+                        rtoChart.data.labels.push(time);
+                        rtoChart.data.datasets[0].data.push(g);
+                        rtoChart.update();
+                    }
+                    document.getElementById('log-g').innerText = g;
+                });
+            }
+
+            window.forceReset = function() {
+                if(db) db.ref('live/' + DEVICE_ID).update({ status: 'NORMAL' });
+            };
+
+            function handleStatus(status) {
+                const isCrash = status.includes('CRASH') || status.includes('CONFIRMED');
+                const ind = document.getElementById('status-dot');
+                const dBox = document.getElementById('d-status-badge');
+                const pAlert = document.getElementById('p-alert-box');
+                const pBg = document.getElementById('p-alert-bg');
+                const hBadge = document.getElementById('h-status-badge');
+
+                // Watchdog
+                if (isCrash) {
+                    if(!crashTimer) crashTimer = setTimeout(() => forceReset(), 60000);
+                } else {
+                    if(crashTimer) { clearTimeout(crashTimer); crashTimer = null; }
+                }
+
+                if(isCrash) {
+                    ind.className = "w-3 h-3 rounded-full bg-red-600 shadow-[0_0_15px_red] pulse-red";
+                    dBox.className = "mt-8 bg-red-50 text-red-600 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-sm border border-red-100 pulse-red";
+                    dBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> CRASH DETECTED`;
+                    
+                    pBg.className = "absolute inset-0 bg-red-900/20 pulse-red";
+                    pAlert.className = "bg-red-900/50 p-4 rounded-lg border border-red-500 text-center";
+                    pAlert.innerHTML = `<div class="text-red-400 font-bold">CRITICAL ALERT</div><div class="text-[10px] text-red-300">DISPATCH UNITS</div>`;
+
+                    hBadge.innerText = "INCOMING TRAUMA";
+                    hBadge.className = "bg-red-100 text-red-700 px-8 py-3 rounded-full font-bold text-sm tracking-wide border border-red-200 pulse-red";
+                } else {
+                    ind.className = "w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_#10b981]";
+                    dBox.className = "mt-8 bg-emerald-50 text-emerald-700 py-3 rounded-xl flex items-center justify-center gap-2 font-bold text-sm border border-emerald-100";
+                    dBox.innerHTML = `<i class="fas fa-check-circle"></i> SYSTEM ARMED`;
+                    
+                    pBg.className = "absolute inset-0 bg-transparent";
+                    pAlert.className = "bg-slate-800 p-4 rounded-lg border border-slate-700 text-center";
+                    pAlert.innerHTML = `<div class="text-slate-500 text-xs font-bold">NO ACTIVE INCIDENTS</div>`;
+
+                    hBadge.innerText = "STANDING BY";
+                    hBadge.className = "bg-emerald-100 text-emerald-800 px-8 py-3 rounded-full font-bold text-sm tracking-wide border border-emerald-200";
+                }
+            }
+
+            window.setRole = function(role) {
+                document.querySelectorAll('.view-panel').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`view-${role}`).classList.remove('hidden');
+                
+                // Theme Switcher
+                const body = document.body;
+                const container = document.getElementById('role-pill-container');
+                if(role === 'police') { body.style.backgroundColor = '#0f172a'; container.className = "bg-slate-800 p-1 rounded-lg flex gap-1"; }
+                else if(role === 'rto') { body.style.backgroundColor = '#000'; container.className = "bg-zinc-900 p-1 rounded-lg flex gap-1"; }
+                else { body.style.backgroundColor = '#f8fafc'; container.className = "bg-slate-100 p-1 rounded-lg flex gap-1"; }
+
+                // Button State
+                document.querySelectorAll('.role-btn').forEach(btn => {
+                    if(btn.dataset.target === role) {
+                        btn.className = "role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all bg-blue-600 text-white shadow-lg";
+                    } else {
+                        btn.className = "role-btn px-4 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all text-slate-500 hover:text-slate-700";
+                    }
+                });
+                
+                // Safe map resize
+                if(role === 'police' && policeMap) setTimeout(() => policeMap.invalidateSize(), 100);
+                if(role === 'hospital' && hospMap) setTimeout(() => hospMap.invalidateSize(), 100);
+            }
+            setRole('driver');
+        };
+    </script>
+</body>
+</html>

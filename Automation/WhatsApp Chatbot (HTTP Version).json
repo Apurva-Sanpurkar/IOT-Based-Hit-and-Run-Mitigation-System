@@ -1,0 +1,1058 @@
+{
+  "name": "WhatsApp Chatbot (HTTP Version)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-incoming",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "c25af90c-b708-4a8c-bd7d-4a1b444bc2b1",
+      "name": "Webhook",
+      "webhookId": "efc43daa-a33f-459a-ae31-175be704d70f"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "FALSE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "96a8cd1b-2b8d-4076-bd82-a18dde08b315"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4c686ad1-df88-4b80-99a4-46e0e35c2110",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "HELP",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d58ee179-ee7f-41e5-9b33-59bad0141628",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "STATUS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f7d5cc75-7345-4cdb-9cfe-38958e2b976c",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "PROFILE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bab9de21-8aec-45ba-8ffb-0b871cf3df91",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "LOCATION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "22ea882a-cc97-4bd3-a499-b166f6cf7b3e",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "HISTORY",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5fca2c35-7bae-48be-9125-36e106c83bd8",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "TEST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "39286bb2-8596-4e47-b4f7-1fc44cefa065",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "INSURANCE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8d324290-e6a7-4ce6-a9f3-8859b0493039",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "CONTACTS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b2d303e0-7c5c-48bb-96b8-f8aa6820aa10",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "SILENT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "52350ea7-2839-4e19-b486-f61754f560b5",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "NEAREST",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9ec58147-4d35-4844-9b43-e3e2e5486770",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "RESET",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0a508174-67fa-4df3-bb6f-ea7abc186424",
+                    "leftValue": "={{ $json.body.Body.toUpperCase().trim() }}",
+                    "rightValue": "CAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "207c26d7-0041-487e-be12-01ee72a99092",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"status\": \"NORMAL\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -1056
+      ],
+      "id": "ea299d5c-a28a-445b-9af2-06a2a21ce520",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "✅ ALARM CANCELLED. System reset to Normal. Drive safely.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -1056
+      ],
+      "id": "6f9f4c66-6f4f-40f7-bd9f-5a0ab2f249c0",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"status\": \"CONFIRMED\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -864
+      ],
+      "id": "9304c0d2-d53d-42fa-bee2-5c5748bec16f",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "🚑 EMERGENCY CONFIRMED. Dispatching Ambulance & Police to your location immediately.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -864
+      ],
+      "id": "aad54fec-2b60-4d02-adb7-85babd7941d1",
+      "name": "Send an SMS/MMS/WhatsApp message1",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -672
+      ],
+      "id": "6947dbe4-14fd-448d-a0eb-7a88dcdde21e",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=📡 SYSTEM STATUS State: {{ $json.status }} Speed: {{ $json.speed }} km/h",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        592,
+        -672
+      ],
+      "id": "1b8b14d8-c385-4466-b115-c30711856fcb",
+      "name": "Send an SMS/MMS/WhatsApp message2",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/users/driver.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -480
+      ],
+      "id": "190c415a-ab95-4397-a681-8a00039fa4c4",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=👤 DRIVER PROFILE Name: {{ $json.name }} Blood: {{ $json.blood_type }} Allergies: {{ $json.allergies }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        592,
+        -480
+      ],
+      "id": "ca3d609a-84c8-427a-8bde-6d1855fdbe41",
+      "name": "Send an SMS/MMS/WhatsApp message3",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/users/driver.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -304
+      ],
+      "id": "3ff9bb73-ab7e-426c-91fe-49446837ee5e",
+      "name": "HTTP Request4"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=Message: \"📍 Track Vehicle: https://www.google.com/maps?q={{$json.lat}},{{$json.lng}}\"",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        592,
+        -304
+      ],
+      "id": "c9396393-bb30-4273-bd85-5750a8dac5f2",
+      "name": "Send an SMS/MMS/WhatsApp message4",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/accidents.json?orderBy=\"$key\"&limitToLast=1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -128
+      ],
+      "id": "c404a9af-2821-4e22-96e9-e584aa898e66",
+      "name": "HTTP Request5"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=📜 LAST INCIDENT Type: {{ Object.values($json)[0].type }} Impact: {{ Object.values($json)[0].force }} G",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -128
+      ],
+      "id": "dbcc2e89-e429-48ad-bdd5-cc687e8fbec8",
+      "name": "Send an SMS/MMS/WhatsApp message5",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "🤖 FOIDS Bot is ONLINE. Sensors Active. Ready for commands.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        400,
+        48
+      ],
+      "id": "915ffbf7-82e8-4d19-86ea-3a35047d2984",
+      "name": "Send an SMS/MMS/WhatsApp message6",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/users/driver/insurance.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        208
+      ],
+      "id": "a68de701-0c5f-42a0-83b0-ac93cad3e44a",
+      "name": "HTTP Request6"
+    },
+    {
+      "parameters": {
+        "from": "=whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=📄 INSURANCE POLICY Provider: {{ $json.provider }} Policy #: {{ $json.policy_number }} Valid Thru: {{ $json.expiry }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        800,
+        208
+      ],
+      "id": "b5b2be23-7f0c-4f88-849b-9b43117be2ff",
+      "name": "Send an SMS/MMS/WhatsApp message7",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/users/driver/contacts.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        368
+      ],
+      "id": "6462f188-c148-4ef1-b025-46f4fd62bc27",
+      "name": "HTTP Request7"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=📞 EMERGENCY CONTACTS Primary: {{ $json.primary }} Secondary: {{ $json.secondary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        816,
+        368
+      ],
+      "id": "3f59de0b-224e-4c1d-8457-f75c07753b42",
+      "name": "Send an SMS/MMS/WhatsApp message8",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"mute\": true}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        544
+      ],
+      "id": "c6127cbe-1303-4d9c-a1e4-cd9d15815c8a",
+      "name": "HTTP Request8"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "🤫 Mute Command Sent. Disabling onboard siren...",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        816,
+        544
+      ],
+      "id": "fc697b82-8e34-47e8-a96e-d0975d6c375c",
+      "name": "Send an SMS/MMS/WhatsApp message9",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        720
+      ],
+      "id": "2e58c1a3-1eb0-4d7d-8738-a7e28eb44165",
+      "name": "HTTP Request9"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=🏥 Find Hospitals: https://www.google.com/maps/search/hospitals/@{{$json.lat}},{{$json.lng}},14z",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        832,
+        720
+      ],
+      "id": "1f2d4630-3b39-4aa7-a532-556868e2360f",
+      "name": "Send an SMS/MMS/WhatsApp message10",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"reset_request\": true, \"status\": \"NORMAL\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        896
+      ],
+      "id": "a13120f0-fa7b-470b-b2e8-e5593635ee85",
+      "name": "HTTP Request10"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "🔄 Reset Command Sent. Re-calibrating sensors..",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        832,
+        896
+      ],
+      "id": "83c1ac50-967b-41ad-b94c-7ef5ab83b826",
+      "name": "Send an SMS/MMS/WhatsApp message11",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/accidents.json?orderBy=\"$key\"&limitToLast=1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        592,
+        1088
+      ],
+      "id": "2630e80c-f454-4a51-a180-61252c5d39e1",
+      "name": "HTTP Request11"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=📸 CAMERA LOG\nCrash Time: {{ Object.values($json)[0].time }} (UTC)\nType: {{ Object.values($json)[0].type }}\nID: {{ Object.keys($json)[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        816,
+        1088
+      ],
+      "id": "45f15fc6-ead7-456a-8fd6-b8e8f5a1fe3a",
+      "name": "Send an SMS/MMS/WhatsApp message12",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request5": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request6": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request7": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request8": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request9": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request10": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request11": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "254cdff3-2548-42ce-aaba-25d0cb99cdfe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6d6e6ec9ee81f0b9a0142bfb4d5441259222b345df0f78333a010051e27d37f"
+  },
+  "id": "wm022J8FJ0B3dGZx",
+  "tags": []
+}

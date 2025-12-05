@@ -1,0 +1,252 @@
+{
+  "name": "FOIDS Crash Handler (HTTP Version)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/crash-trigger",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b385ab92-1673-4f16-b495-b8ed1a97e1f1",
+      "name": "Webhook",
+      "webhookId": "474a468d-bbfd-43c4-b966-9d52df66c815"
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"status\": \"PENDING\",\n  \"g_force\": \"{{ $json.body.g_force }}\",\n  \"timestamp\": \"{{ $now }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c8948d18-9de9-4e56-8628-bfc7d2345d93",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "=🚨 *CRASH DETECTED!*\nImpact: {{ $node[\"Webhook\"].json[\"body\"][\"g_force\"] }} G\nType: {{ $node[\"Webhook\"].json[\"body\"][\"type\"] }}\n\n📍 *Location:*\nhttps://www.google.com/maps?q={{ $node[\"Webhook\"].json[\"body\"][\"lat\"] }},{{ $node[\"Webhook\"].json[\"body\"][\"lng\"] }}\n\nAre you okay?\nReply *FALSE* to cancel.\nReply *HELP* for emergency.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "bd476cff-310d-4021-8837-013983040683",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "525a200f-69f9-4742-af09-20462530f407",
+      "name": "Wait",
+      "webhookId": "c95770ae-564b-48d0-b9d1-5f9fc8e5f038"
+    },
+    {
+      "parameters": {
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        832,
+        0
+      ],
+      "id": "76eb5504-9121-4ebc-ba38-aeb611bea8bf",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7adcbcfa-0899-4de7-abff-cea7bb5f6699",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "NORMAL",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        0
+      ],
+      "id": "4f8b2af8-ccff-4ee1-82bb-0b0d41a1b793",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://hit-and-run-system-default-rtdb.asia-southeast1.firebasedatabase.app/live/MH12-AB-1234.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{ \"status\": \"CONFIRMED\" }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1184,
+        -96
+      ],
+      "id": "70985a60-831a-4935-8989-4c4409ff5245",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+919960182405",
+        "message": "🚨 *EMERGENCY CONFIRMED* 🚨 No response from driver. System Escalated to Level 3.  👮‍♂️ Police Dispatched. 🏥 Trauma Center Notified. 📍 GPS: Sent to Control Room.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        -96
+      ],
+      "id": "b2054cd6-daf3-411f-8714-b3f03634f1ea",
+      "name": "Send an SMS/MMS/WhatsApp message1",
+      "credentials": {
+        "twilioApi": {
+          "id": "W5p06sbwd6vE9fZF",
+          "name": "Twilio account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an SMS/MMS/WhatsApp message": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6426ff4b-798b-4b3d-93cb-4d7fd43f741d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6d6e6ec9ee81f0b9a0142bfb4d5441259222b345df0f78333a010051e27d37f"
+  },
+  "id": "kH80bKKWPsp5fbim",
+  "tags": []
+}
