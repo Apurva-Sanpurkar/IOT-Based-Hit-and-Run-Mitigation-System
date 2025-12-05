@@ -1,0 +1,1528 @@
+{
+  "accidents": {
+    "3373": {
+      "force": 1.01054,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "3523": {
+      "force": 1.00704,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "3524": {
+      "force": 0.99671,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "3587": {
+      "force": 1.00754,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "3627": {
+      "force": 1.01132,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "3676": {
+      "force": 1.00936,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "4901": {
+      "force": 1.00894,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "5133": {
+      "force": 2.07775,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "6555": {
+      "force": 1.00403,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "6658": {
+      "force": 2.18856,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "6926": {
+      "force": 1.00686,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "6946": {
+      "force": 1.01009,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "6966": {
+      "force": 1.01023,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "9627": {
+      "force": 1.01055,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "9660": {
+      "force": 1.00238,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "9902": {
+      "force": 2.00284,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "10574": {
+      "force": 1.00923,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "12476": {
+      "force": 0.99991,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "12619": {
+      "force": 1.01214,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "12638": {
+      "force": 2.19324,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "13284": {
+      "force": 1.0043,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "14170": {
+      "force": 1.00719,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "14509": {
+      "force": 0.99203,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "14858": {
+      "force": 1.00343,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "17047": {
+      "force": 1.00877,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "18278": {
+      "force": 0.99803,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "18794": {
+      "force": 0.99196,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "19994": {
+      "force": 1.02137,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "21349": {
+      "force": 1.00171,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "21422": {
+      "force": 1.00706,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "22073": {
+      "force": 1.00243,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "25334": {
+      "force": 1.00533,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "28586": {
+      "force": 1.0043,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "29541": {
+      "force": 0.997,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "31076": {
+      "force": 1.00084,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "31097": {
+      "force": 0.99947,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "31400": {
+      "force": 0.99775,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "32134": {
+      "force": 2.12594,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "34905": {
+      "force": 1.00076,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "35196": {
+      "force": 0.99667,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "40092": {
+      "force": 1.00457,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "42459": {
+      "force": 1.00022,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "42493": {
+      "force": 1.02079,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "43051": {
+      "force": 0.98019,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "43157": {
+      "force": 1.00489,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "43925": {
+      "force": 1.00298,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "44044": {
+      "force": 1.00513,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "50676": {
+      "force": 2.69252,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "56547": {
+      "force": 0.99326,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "56986": {
+      "force": 1.00806,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "57794": {
+      "force": 1.01,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "60722": {
+      "force": 1.00552,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "61012": {
+      "force": 2.05534,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "68466": {
+      "force": 2.03469,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "69790": {
+      "force": 1.00279,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "77255": {
+      "force": 1.01196,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "77746": {
+      "force": 2.8298,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "78410": {
+      "force": 2.46077,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "78712": {
+      "force": 1.00741,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "79436": {
+      "force": 1.00814,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "79768": {
+      "force": 1.00267,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "82701": {
+      "force": 1.00641,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "85910": {
+      "force": 1.01144,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "86468": {
+      "force": 1.00435,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "86599": {
+      "force": 2.14769,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "87575": {
+      "force": 1.0793,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "87808": {
+      "force": 1.0008,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "88689": {
+      "force": 1.00028,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "90174": {
+      "force": 2.83664,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "95793": {
+      "force": 1.00343,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "96222": {
+      "force": 1.00318,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "102879": {
+      "force": 2.07202,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "109016": {
+      "force": 1.00291,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "120476": {
+      "force": 1.00441,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "121727": {
+      "force": 2.39156,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "121844": {
+      "force": 1.01238,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "122472": {
+      "force": 1.00571,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "133166": {
+      "force": 2.25468,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "134805": {
+      "force": 1.00744,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "137889": {
+      "force": 1.00562,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "140950": {
+      "force": 1.00475,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "146465": {
+      "force": 0.99911,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "147607": {
+      "force": 1.00488,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "149547": {
+      "force": 1.00291,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "155933": {
+      "force": 2.01177,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "159478": {
+      "force": 1.00784,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "160185": {
+      "force": 1.00654,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "160527": {
+      "force": 1.00672,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "160610": {
+      "force": 0.99659,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "163925": {
+      "force": 1.00749,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "172333": {
+      "force": 1.00785,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "174386": {
+      "force": 1.00488,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "186105": {
+      "force": 2.0864,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "187401": {
+      "force": 1.00464,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "188256": {
+      "force": 1.00154,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "195181": {
+      "force": 0.99466,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "200559": {
+      "force": 1.00753,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "201652": {
+      "force": 1.00417,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "213286": {
+      "force": 0.99934,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "214812": {
+      "force": 1.01071,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "226196": {
+      "force": 1.00155,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "228072": {
+      "force": 1.01212,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "232584": {
+      "force": 1.00393,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "239253": {
+      "force": 0.99858,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "239746": {
+      "force": 1.00715,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "241075": {
+      "force": 1.0055,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "253798": {
+      "force": 0.98656,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "256441": {
+      "force": 1.00359,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "257785": {
+      "force": 1.01097,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "264909": {
+      "force": 1.00841,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "277928": {
+      "force": 1.00246,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "291361": {
+      "force": 1.00361,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "295732": {
+      "force": 1.00673,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "317969": {
+      "force": 1.00717,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "323427": {
+      "force": 1.00179,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "327668": {
+      "force": 1.01434,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "345267": {
+      "force": 1.00036,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "347462": {
+      "force": 1.00456,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "380598": {
+      "force": 1.00982,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "382268": {
+      "force": 1.01058,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "385898": {
+      "force": 1.00459,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "413399": {
+      "force": 2.02719,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "462129": {
+      "force": 1.00251,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "466364": {
+      "force": 1.00869,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "472723": {
+      "force": 1.00808,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION"
+    },
+    "476695": {
+      "force": 1.00687,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "484960": {
+      "force": 2.01778,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "485756": {
+      "force": 1.00769,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "544819": {
+      "force": 1.00145,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "557713": {
+      "force": 1.00765,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "570566": {
+      "force": 0.99454,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "586366": {
+      "force": 1.00348,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "594395": {
+      "force": 0.99888,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "612798": {
+      "force": 0.99271,
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "status": "PENDING",
+      "time": "0:0:0",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "631085": {
+      "force": 1.00304,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "660247": {
+      "force": 1.0066,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "time": "Unknown",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "675020": {
+      "force": 1.01286,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "689674": {
+      "force": 2.31606,
+      "lat": 0,
+      "lng": 0,
+      "status": "PENDING",
+      "type": "IMPACT",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "700793": {
+      "force": 1.00443,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "713690": {
+      "force": 1.00063,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "726558": {
+      "force": 1.01172,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "739440": {
+      "force": 1.00079,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "752201": {
+      "force": 1.00151,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "765509": {
+      "force": 1.00653,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "778833": {
+      "force": 1.00676,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "791731": {
+      "force": 1.01352,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "804596": {
+      "force": 1.01082,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "817830": {
+      "force": 0.99929,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "830955": {
+      "force": 1.01142,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "843909": {
+      "force": 1.006,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "856858": {
+      "force": 1.01057,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "869761": {
+      "force": 1.00562,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "883574": {
+      "force": 1.00639,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "896348": {
+      "force": 1.00839,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "909337": {
+      "force": 1.00424,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "922151": {
+      "force": 1.006,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "934939": {
+      "force": 1.00535,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "948574": {
+      "force": 1.00714,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "961576": {
+      "force": 1.0173,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "974687": {
+      "force": 1.00333,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "987876": {
+      "force": 1.00478,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1000692": {
+      "force": 1.0087,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1013601": {
+      "force": 1.00996,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1026594": {
+      "force": 0.99694,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1039690": {
+      "force": 1.00005,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1052504": {
+      "force": 1.00203,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1065596": {
+      "force": 1.00341,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1078498": {
+      "force": 1.00664,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    },
+    "1091729": {
+      "force": 1.00935,
+      "lat": 0,
+      "lng": 0,
+      "owner_phone": "+919960182405",
+      "status": "PENDING",
+      "type": "COLLISION",
+      "vehicle_id": "MH12-AB-1234"
+    }
+  },
+  "live": {
+    "MH12-AB-1234": {
+      "lat": 18.6194,
+      "lng": 73.86317,
+      "mute": true,
+      "reset_request": true,
+      "speed": 45.5,
+      "status": "NORMAL"
+    }
+  },
+  "users": {
+    "driver": {
+      "allergies": "dust",
+      "blood_type": "AB+",
+      "contacts": {
+        "Mother": 7066932405,
+        "names": "Mother/Father",
+        "primary": 919960182405,
+        "secondary": 917066932405
+      },
+      "insurance": {
+        "expiry": "2026-12-31",
+        "policy_number": "POL-99887766",
+        "provider": "BMW"
+      },
+      "name": "Apurva Sanpurkar"
+    }
+  }
+}
